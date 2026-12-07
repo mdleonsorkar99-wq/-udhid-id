@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AIM.AI</title>
+<style>
+:root{--bg:#000;--card:#121214;--card2:#222226;--txt:#fff;--mut:#9a9aa3;--pri:#2e1450;--acc:#a77fd6;--line:#26262b;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+:root[data-theme="light"]{--bg:#f5f4f8;--card:#fff;--card2:#ecebf1;--txt:#15131a;--mut:#6c6a75;--pri:#5b2a9d;--acc:#7a3fc4;--line:#e3e1ea;color-scheme:light}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{max-width:480px;margin:0 auto;padding:0 18px 120px}
+header{display:flex;align-items:center;gap:12px;padding:18px 0 14px;border-bottom:1px solid var(--line)}
+.logo{width:48px;height:36px}
+.brand{font-size:26px;font-weight:800;letter-spacing:-1px;line-height:1}
+.brand span{color:var(--acc)}
+.ver{font-size:12px;color:var(--mut);margin-top:3px}
+.grow{flex:1}
+.ibtn{width:46px;height:46px;border-radius:14px;background:var(--card);border:0;color:var(--acc);font-size:20px}
+.tab{display:none;padding-top:16px}.tab.on{display:block}
+.banner{border-radius:22px;padding:34px 22px 40px;background:linear-gradient(120deg,#0c0a14 40%,#3a2461);color:#fff;position:relative;overflow:hidden;min-height:130px}
+.banner h2{margin:0 0 6px;font-size:26px}.banner p{margin:0;opacity:.85}
+.dots{position:absolute;bottom:12px;left:50%;display:flex;gap:6px;transform:translateX(-50%)}
+.dots i{width:7px;height:7px;border-radius:9px;background:#555}.dots i.on{width:22px;background:var(--acc)}
+.card{background:var(--card);border-radius:22px;padding:16px;margin-top:14px}
+.game{display:flex;align-items:center;gap:14px}
+.gi{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;font-size:26px;background:linear-gradient(135deg,#c98a52,#6b3b1f)}
+.gi.off{background:var(--card2);filter:grayscale(1);opacity:.7}
+.gname{font-weight:700;font-size:18px}.gst{font-size:14px;color:var(--mut);margin-top:3px}
+.gst:before{content:"";display:inline-block;width:8px;height:8px;border-radius:9px;background:var(--mut);margin-right:8px}
+.gst.ok:before{background:var(--acc)}
+.dim .gname,.dim .gst{opacity:.6}
+.more{color:var(--mut);font-size:22px}
+.btn{display:block;width:100%;margin-top:14px;padding:16px;border:0;border-radius:16px;background:var(--pri);color:#fff;font-weight:700;font-size:16px}
+h3{margin:6px 0 4px;font-size:24px}.sub{color:var(--mut);font-size:14px}
+.mon{display:flex;align-items:center;gap:12px;background:var(--card);padding:10px 14px;border-radius:20px;font-weight:600}
+.mon button{background:none;border:0;color:var(--mut);font-size:18px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.pod{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;text-align:center;margin-top:26px;align-items:end}
+.av{width:62px;height:62px;border-radius:50%;margin:0 auto 8px;display:grid;place-items:center;font-weight:800;font-size:20px;color:#fff;position:relative;border:3px solid var(--card2)}
+.av b{position:absolute;right:-10px;bottom:-8px;width:26px;height:26px;border-radius:50%;font-size:13px;display:grid;place-items:center;color:#111}
+.pn{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pv{font-weight:800;font-size:18px;margin:4px 0}.pk{color:var(--mut);font-size:13px}
+.step{margin-top:10px;border-radius:14px 14px 0 0;padding:10px 0 18px;font-weight:700;color:var(--mut);background:linear-gradient(var(--card2),transparent);border-top:2px solid var(--mut)}
+.s1{border-color:#d4a73a;padding-bottom:30px}.s3{border-color:#a8693d;padding-bottom:14px}
+.row{display:flex;align-items:center;gap:12px;padding:14px 4px;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}.rk{width:22px;color:var(--mut);text-align:center}
+.row .av{width:44px;height:44px;margin:0;font-size:15px;border-width:2px}
+.rn{font-weight:700;font-size:17px}.rk2{color:var(--mut);font-size:14px}
+.rv{margin-left:auto;font-weight:800;font-size:17px}
+.search{display:flex;gap:10px;align-items:center;background:var(--card);border-radius:18px;padding:0 16px}
+.search input{flex:1;background:none;border:0;outline:0;color:var(--txt);font-size:18px;padding:18px 0}
+.fl{font-size:28px;width:40px;text-align:center}
+.chev{margin-left:auto;color:var(--mut);font-size:22px}
+.lab{font-weight:700;color:var(--mut);margin:22px 0 10px;font-size:15px}
+.set{background:var(--card);border-radius:22px;padding:6px 18px}
+.set .row{padding:20px 0;font-size:18px;justify-content:space-between}
+.set .v{color:var(--mut);margin-left:auto;margin-right:8px}
+.seg{display:flex;background:var(--bg);border-radius:16px;padding:4px}
+.seg button{border:0;background:none;color:var(--mut);padding:12px 16px;border-radius:12px;font-size:16px}
+.seg button.on{background:var(--card2);color:var(--txt)}
+.sbtn{border:0;background:var(--card2);color:var(--txt);font-weight:700;padding:16px 22px;border-radius:14px;font-size:16px}
+.tg{width:64px;height:36px;border-radius:20px;background:var(--pri);position:relative;border:0}
+.tg:after{content:"";position:absolute;top:4px;right:4px;width:28px;height:28px;border-radius:50%;background:#fff;transition:.2s}
+.tg.off{background:var(--card2)}.tg.off:after{right:32px}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;padding:10px 12px;background:rgba(40,40,46,.92);backdrop-filter:blur(14px);border-radius:40px;z-index:5}
+:root[data-theme="light"] nav{background:rgba(255,255,255,.94);box-shadow:0 4px 20px #0002}
+nav button{width:60px;height:60px;border-radius:50%;border:0;background:none;color:var(--mut);font-size:26px}
+nav button.on{background:var(--pri);color:#fff}
+.toast{position:fixed;left:50%;bottom:120px;transform:translateX(-50%);background:var(--card2);padding:10px 18px;border-radius:20px;font-size:14px;opacity:0;transition:.25s;pointer-events:none}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<header>
+<svg class="logo" viewBox="0 0 48 36"><path d="M2 34c0-12 9-20 22-20s22 8 22 20z" fill="#7b2fe0"/><circle cx="16" cy="26" r="3" fill="#2a0f55"/><circle cx="32" cy="26" r="3" fill="#2a0f55"/><path d="M14 16 10 6M34 16l4-10" stroke="#a77fd6" stroke-width="2" stroke-linecap="round"/></svg>
+<div><div class="brand">AIM<span>.</span><span>AI</span></div><div class="ver">v2.2.9</div></div>
+<div class="grow"></div>
+<button class="ibtn" id="refresh" aria-label="Refresh">⟳</button>
+</header>
+
+<section class="tab on" id="t0">
+<div class="banner"><h2 id="bt">See the shot</h2><p id="bs">Aim with a clear path</p><div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i></div></div>
+<div id="games"></div>
+</section>
+
+<section class="tab" id="t1">
+<div class="top"><h3>Monthly leaderboard</h3><div class="mon"><button id="pm">‹</button><span id="ml">Dec 2026</span><button id="nm">›</button></div></div>
+<div class="sub">Revenue · USD</div>
+<div class="pod" id="pod"></div>
+<div class="card" id="lb" style="margin-top:0;border-radius:22px 22px 0 0"></div>
+</section>
+
+<section class="tab" id="t2">
+<div class="search"><span>🔍</span><input id="q" placeholder="Search countries"></div>
+<div class="card" id="cl" style="padding:6px 10px"></div>
+</section>
+
+<section class="tab" id="t3">
+<div class="lab">Preferences</div>
+<div class="set">
+<div class="row"><span>Appearance</span><div class="seg"><button class="on" data-th="dark">🌙 Dark</button><button data-th="light">☀ Light</button></div></div>
+<div class="row"><span>Facebook login</span><span class="v">In-app</span><span class="chev">›</span></div>
+<div class="row"><span>Language</span><span class="v">English</span><span class="chev">›</span></div>
+<div class="row"><span>Profile</span><span class="v">Profile 1</span><span class="chev">›</span></div>
+<div class="row"><span>Google services</span><button class="sbtn" id="gms">Download</button></div>
+</div>
+<div class="lab">Diagnostics</div>
+<div class="set"><div class="row"><span>Save diagnostics</span><button class="tg" id="tg" aria-label="Toggle"></button></div></div>
+<div class="lab">Social</div>
+<div class="set"><div class="row"><span>Website</span><span class="chev">↗</span></div><div class="row"><span>Telegram</span><span class="chev">➤</span></div></div>
+<div class="lab">App</div>
+<div class="set"><div class="row"><span>Loader update</span><button class="sbtn" id="chk">Check</button></div><div class="row"><span>Version</span><span class="v" style="margin-right:0">2.2.9</span></div></div>
+</section>
+
+<nav id="nav"><button class="on">⌂</button><button>▥</button><button>👥</button><button>⚙</button></nav>
+<div class="toast" id="toast"></div>
+
+<script>
+var $=function(s){return document.querySelector(s)};
+function toast(m){var t=$("#toast");t.textContent=m;t.classList.add("show");setTimeout(function(){t.classList.remove("show")},1600)}
+// tabs
+var navB=document.querySelectorAll("#nav button");
+navB.forEach(function(b,i){b.onclick=function(){navB.forEach(function(x,j){x.classList.toggle("on",i===j);document.getElementById("t"+j).classList.toggle("on",i===j)});window.scrollTo(0,0)}});
+// banner
+var slides=[["See the shot","Aim with a clear path"],["Stay in control","Simple and fast"],["Track sellers","Live leaderboard"],["Every country","Find sellers near you"]],si=0;
+setInterval(function(){si=(si+1)%4;$("#bt").textContent=slides[si][0];$("#bs").textContent=slides[si][1];document.querySelectorAll("#dots i").forEach(function(d,k){d.classList.toggle("on",k===si)})},3500);
+// games
+var games=[["Carrom Pool","🎯",true,"19.7.0"],["8 Ball Pool","8",false],["Soccer Stars","⚽",false],["Cricket League","🏏",false]];
+$("#games").innerHTML=games.map(function(g){return '<div class="card'+(g[2]?'':' dim')+'"><div class="game"><div class="gi'+(g[2]?'':' off')+'">'+g[1]+'</div><div><div class="gname">'+g[0]+'</div><div class="gst'+(g[2]?' ok':'')+'">'+(g[2]?'Installed · '+g[3]:'Not installed')+'</div></div><span class="grow"></span><span class="more">⋮</span></div><button class="btn" data-g="'+g[0]+'">'+(g[2]?'Start':'Check again')+'</button></div>'}).join("");
+document.querySelectorAll(".btn").forEach(function(b){b.onclick=function(){if(b.textContent==="Start"){toast("Opening Carrom Pool…");var AL=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.AppLauncher;if(AL){AL.openUrl({url:"com.miniclip.carrom"}).catch(function(){window.location.href="market://details?id=com.miniclip.carrom"})}else{window.location.href="intent://#Intent;package=com.miniclip.carrom;S.browser_fallback_url=market%3A%2F%2Fdetails%3Fid%3Dcom.miniclip.carrom;end"}}else{toast("Checking…")}}});
+$("#refresh").onclick=function(){toast("Refreshed")};
+// leaderboard
+var cols=["#c0392b","#2c7be5","#27ae60","#8e44ad","#e67e22","#16a085","#d35400","#34495e"];
+var L=[["ASSAM SELLER",292,94],["Hack Seller Rakib",178.3,47],["Mo Tauheed Ga…",122.5,50],["Nahid Gaming 2.0",116.7,34],["Hack Seller BD",60.9,25],["Farid Gaming 3.0",49.5,17],["Ajju Gaming",20.5,4],["Sazid Gaming",19.3,5],["Gaming Faisal",17.7,14],["Gaming Razi",16,6]];
+function av(i,extra){var n=L[i][0];return '<div class="av" style="background:'+cols[i%8]+'">'+n.charAt(0)+(extra||"")+'</div>'}
+function pod(i,medal,bg,cls,lab){return '<div>'+av(i,'<b style="background:'+bg+'">'+medal+'</b>')+'<div class="pn">'+L[i][0]+'</div><div class="pv">$'+L[i][1].toFixed(2)+'</div><div class="pk">'+L[i][2]+' keys</div><div class="step '+cls+'">'+lab+'</div></div>'}
+$("#pod").innerHTML=pod(1,2,"#c4c9d4","","2nd")+pod(0,1,"#e0b84a","s1","1st")+pod(2,3,"#c98a5b","s3","3rd");
+$("#lb").innerHTML=L.slice(3).map(function(r,k){var i=k+3;return '<div class="row"><span class="rk">'+(i+1)+'</span>'+av(i)+'<div><div class="rn">'+r[0]+'</div><div class="rk2">'+r[2]+' keys</div></div><span class="rv">$'+r[1].toFixed(2)+'</span></div>'}).join("");
+var mo=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],mi=11,my=2026;
+function ml(){$("#ml").textContent=mo[mi]+" "+my}
+$("#pm").onclick=function(){mi--;if(mi<0){mi=11;my--}ml()};
+$("#nm").onclick=function(){mi++;if(mi>11){mi=0;my++}ml()};
+// countries
+var C=[["🌐","Global",7],["🇦🇫","Afghanistan",6],["🇦🇱","Albania",1],["🇦🇩","Andorra",1],["🇦🇴","Angola",1],["🇦🇺","Australia",2],["🇦🇿","Azerbaijan",1],["🇧🇭","Bahrain",3],["🇧🇩","Bangladesh",15],["🇧🇾","Belarus",1],["🇧🇹","Bhutan",1],["🇮🇳","India",12],["🇵🇰","Pakistan",9],["🇳🇵","Nepal",4]];
+function rc(f){$("#cl").innerHTML=C.filter(function(c){return c[1].toLowerCase().indexOf(f.toLowerCase())>-1}).map(function(c){return '<div class="row"><span class="fl">'+c[0]+'</span><div><div class="rn">'+c[1]+'</div><div class="rk2">'+c[2]+(c[2]>1?' sellers':' seller')+'</div></div><span class="chev">›</span></div>'}).join("")}
+rc("");$("#q").oninput=function(e){rc(e.target.value)};
+// settings
+document.querySelectorAll("[data-th]").forEach(function(b){b.onclick=function(){document.querySelectorAll("[data-th]").forEach(function(x){x.classList.toggle("on",x===b)});document.documentElement.setAttribute("data-theme",b.dataset.th)}});
+$("#tg").onclick=function(){this.classList.toggle("off")};
+$("#chk").onclick=function(){toast("You are up to date")};
+$("#gms").onclick=function(){toast("Opening Google Play services…");window.location.href="intent://details?id=com.google.android.gms#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.google.android.gms;end"};
+</script>
+</body>
+</html>
